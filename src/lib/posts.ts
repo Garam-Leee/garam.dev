@@ -1,7 +1,8 @@
+import { cache } from "react";
+
 import fs from "fs";
 import matter from "gray-matter";
 import path from "path";
-import { cache } from "react";
 import { remark } from "remark";
 import remarkBreaks from "remark-breaks";
 import remarkGfm from "remark-gfm";
@@ -34,7 +35,7 @@ function getSlugs(): string[] {
       (dirent) =>
         dirent.isDirectory() &&
         fs.existsSync(path.join(POSTS_DIR, dirent.name, "index.md")) &&
-        fs.statSync(path.join(POSTS_DIR, dirent.name, "index.md")).isFile()
+        fs.statSync(path.join(POSTS_DIR, dirent.name, "index.md")).isFile(),
     )
     .map((dirent) => dirent.name);
 }

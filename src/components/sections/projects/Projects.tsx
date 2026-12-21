@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
+
 import { Chip, ItemList, ListItem } from "@/components/ui/Primitives";
 import { careerProjects } from "@/data/projects";
+
 import { ProjectCard } from "./ProjectCard";
 
 const categories = ["전체", "구조", "성능", "안정성", "운영"] as const;
@@ -21,7 +23,9 @@ const projectCategories: Record<string, Exclude<Category, "전체">> = {
 
 export default function Projects() {
   const [category, setCategory] = useState<Category>("전체");
-  const visibleProjects = careerProjects.map((project, index) => ({ project, index })).filter(({ project }) => category === "전체" || projectCategories[project.slug] === category);
+  const visibleProjects = careerProjects
+    .map((project, index) => ({ project, index }))
+    .filter(({ project }) => category === "전체" || projectCategories[project.slug] === category);
   return (
     <section id="projects" className="section-shell">
       <div className="section-container">
@@ -30,15 +34,32 @@ export default function Projects() {
             <p className="section-label">01 / SELECTED WORK</p>
             <h2 className="section-title">문제를 해결한 기록.</h2>
           </div>
-          <p className="section-intro">구조 설계부터 성능 개선, 실시간 연결까지.<br />경력에서 직접 다룬 {careerProjects.length}가지 기술 과제입니다.</p>
+          <p className="section-intro">
+            구조 설계부터 성능 개선, 실시간 연결까지.
+            <br />
+            경력에서 직접 다룬 {careerProjects.length}가지 기술 과제입니다.
+          </p>
         </header>
         <div className="work-filters" role="group" aria-label="기술 사례 분류">
-          {categories.map((item) => <Chip key={item} variant="filter" selected={category === item} onClick={() => setCategory(item)}>{item}</Chip>)}
-          <span className="work-filter-count" aria-live="polite">{visibleProjects.length}개 사례</span>
+          {categories.map((item) => (
+            <Chip
+              key={item}
+              variant="filter"
+              selected={category === item}
+              onClick={() => setCategory(item)}
+            >
+              {item}
+            </Chip>
+          ))}
+          <span className="work-filter-count" aria-live="polite">
+            {visibleProjects.length}개 사례
+          </span>
         </div>
         <ItemList ordered>
           {visibleProjects.map(({ project, index }) => (
-            <ListItem key={project.slug}><ProjectCard project={project} index={index} /></ListItem>
+            <ListItem key={project.slug}>
+              <ProjectCard project={project} index={index} />
+            </ListItem>
           ))}
         </ItemList>
       </div>

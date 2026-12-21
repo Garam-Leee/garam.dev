@@ -31,13 +31,13 @@ npm run dev
 
 ## 콘텐츠 수정
 
-| 콘텐츠 | 위치 |
-| --- | --- |
-| 프로필·연락처·이력서 링크 | `src/data/profile.ts` |
-| 기술 사례 | `src/data/projects.ts` |
-| 경력 | `src/data/experience.ts`, `src/data/experience-projects.ts` |
-| 블로그 글 | `src/content/posts/<slug>/index.md` |
-| UI 컴포넌트 | `src/components/ui/` |
+| 콘텐츠                    | 위치                                                        |
+| ------------------------- | ----------------------------------------------------------- |
+| 프로필·연락처·이력서 링크 | `src/data/profile.ts`                                       |
+| 기술 사례                 | `src/data/projects.ts`                                      |
+| 경력                      | `src/data/experience.ts`, `src/data/experience-projects.ts` |
+| 블로그 글                 | `src/content/posts/<slug>/index.md`                         |
+| UI 컴포넌트               | `src/components/ui/`                                        |
 
 블로그 글을 추가할 때는 `src/content/posts/<slug>/index.md`를 만들고 아래처럼 시작하면 됩니다. `title`, `description`, `date`는 필수이고 `tags`, `thumbnail`은 필요할 때 추가할 수 있습니다.
 

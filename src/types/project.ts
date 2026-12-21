@@ -1,12 +1,6 @@
-
 import type { CaseBlock } from "./case-study";
 
-export type ProjectDomain =
-  | "웹툰"
-  | "운영 도구"
-  | "기업 사이트"
-  | "헬스케어"
-  | "개인 프로젝트";
+export type ProjectDomain = "웹툰" | "운영 도구" | "기업 사이트" | "헬스케어" | "개인 프로젝트";
 
 interface ProjectBase {
   slug: string;
@@ -43,5 +37,4 @@ type ProjectOverview = {
   result: string;
 };
 
-export type Project = ProjectBase &
-  (ProjectCaseStudy | ProjectOverview);
+export type Project = ProjectBase & (ProjectCaseStudy | ProjectOverview);

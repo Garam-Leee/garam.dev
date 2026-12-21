@@ -10,8 +10,10 @@ export const metadata: Metadata = {
 };
 
 export default function ComponentsPage() {
-  return <>
-    <Nav />
-    <ComponentGallery />
-  </>;
+  return (
+    <>
+      <Nav />
+      <ComponentGallery />
+    </>
+  );
 }

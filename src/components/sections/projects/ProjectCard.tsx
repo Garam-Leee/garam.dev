@@ -1,5 +1,6 @@
-import { ListItemLink } from "@/components/ui/Primitives";
 import { ArrowUpRight } from "lucide-react";
+
+import { ListItemLink } from "@/components/ui/Primitives";
 import type { Project } from "@/types/project";
 
 export function ProjectCard({ project, index }: { project: Project; index: number }) {
@@ -12,10 +13,16 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
       </div>
       <div>
         <h3 className="work-title">{project.title}</h3>
-        <p className="mt-2 max-w-[650px] break-keep text-ds-16 leading-7 text-body">{project.description}</p>
-        <p className="mt-3 text-ds-13 font-medium leading-6 text-muted">{project.tools.slice(0, 5).join(" / ")}</p>
+        <p className="mt-2 max-w-[650px] break-keep text-ds-16 leading-7 text-body">
+          {project.description}
+        </p>
+        <p className="mt-3 text-ds-13 font-medium leading-6 text-muted">
+          {project.tools.slice(0, 5).join(" / ")}
+        </p>
       </div>
-      <span className="work-action" aria-hidden="true"><ArrowUpRight size={21} /></span>
+      <span className="work-action" aria-hidden="true">
+        <ArrowUpRight size={21} />
+      </span>
     </ListItemLink>
   );
 }

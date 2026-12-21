@@ -1,7 +1,7 @@
-import { projects } from "@/data/projects";
-import { getAllPosts } from "@/lib/posts";
-import { renderOgImage } from "@/lib/og-image";
 import { profile } from "@/data/profile";
+import { projects } from "@/data/projects";
+import { renderOgImage } from "@/lib/og-image";
+import { getAllPosts } from "@/lib/posts";
 
 export async function GET(request: Request) {
   const params = new URL(request.url).searchParams;
@@ -13,7 +13,9 @@ export async function GET(request: Request) {
   }
   if (type === "project") {
     const project = projects.find((item) => item.slug === slug);
-    return project ? renderOgImage(project.title, "Projects") : new Response("Not Found", { status: 404 });
+    return project
+      ? renderOgImage(project.title, "Projects")
+      : new Response("Not Found", { status: 404 });
   }
   return renderOgImage(profile.headline, "Portfolio");
 }

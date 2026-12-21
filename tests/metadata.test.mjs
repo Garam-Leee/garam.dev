@@ -6,7 +6,13 @@ const site = loadTypeScript("src/lib/site.ts");
 const { pageMetadata } = loadTypeScript("src/lib/metadata.ts", { "./site": site });
 
 test("detail metadata uses its own canonical, title and share image", () => {
-  const metadata = pageMetadata({ title: "글 제목", description: "글 설명", path: "/posts/example", kind: "article", date: "2026-10-22" });
+  const metadata = pageMetadata({
+    title: "글 제목",
+    description: "글 설명",
+    path: "/posts/example",
+    kind: "article",
+    date: "2026-10-22",
+  });
   assert.equal(metadata.alternates.canonical, site.absoluteUrl("/posts/example"));
   assert.equal(metadata.openGraph.type, "article");
   assert.equal(metadata.openGraph.title, "글 제목");
@@ -17,7 +23,11 @@ test("detail metadata uses its own canonical, title and share image", () => {
 });
 
 test("project share images are distinct from post and default images", () => {
-  const project = pageMetadata({ title: "프로젝트", description: "설명", path: "/projects/shortz" });
+  const project = pageMetadata({
+    title: "프로젝트",
+    description: "설명",
+    path: "/projects/shortz",
+  });
   const home = pageMetadata({ title: "홈", description: "설명", path: "/" });
   assert.equal(new URL(project.twitter.images[0]).searchParams.get("type"), "project");
   assert.equal(new URL(home.twitter.images[0]).pathname, "/og");
