@@ -3,25 +3,17 @@
 import { useState } from "react";
 import { Chip, ItemList, ListItem } from "@/components/ui/Primitives";
 import { careerProjects } from "@/data/projects";
+import type { ProjectCategory } from "@/types/project";
 import { ProjectCard } from "./ProjectCard";
 
-const categories = ["전체", "구조", "성능", "안정성", "운영"] as const;
-type Category = (typeof categories)[number];
+const categories = ["전체", "아키텍처", "성능", "실시간", "데이터", "인터랙션", "안정성"] as const;
+type Category = "전체" | ProjectCategory;
 
-const projectCategories: Record<string, Exclude<Category, "전체">> = {
-  shortz: "구조",
-  "webtoon-run": "안정성",
-  "kpi-dashboard": "운영",
-  ollacare: "성능",
-  counseling: "안정성",
-  "healthcare-admin": "안정성",
-  "construction-erp": "구조",
-  "private-cloud": "구조",
-};
+const orderedProjects = [...careerProjects].sort((a, b) => (a.homeOrder ?? Infinity) - (b.homeOrder ?? Infinity));
 
 export default function Projects() {
   const [category, setCategory] = useState<Category>("전체");
-  const visibleProjects = careerProjects.map((project, index) => ({ project, index })).filter(({ project }) => category === "전체" || projectCategories[project.slug] === category);
+  const visibleProjects = orderedProjects.map((project, index) => ({ project, index })).filter(({ project }) => category === "전체" || project.categories?.includes(category);
   return (
     <section id="projects" className="section-shell">
       <div className="section-container">

@@ -135,6 +135,16 @@ section[id], footer[id] { scroll-margin-top: 112px; }
 .career-entry + .career-entry { border-top: 1px solid var(--color-surface-hover); }
 #about { background: var(--color-surface); }
 .work-card { position: relative; display: grid; gap: var(--ds-layout-control-gap); padding: var(--ds-layout-group-gap) 0; border-radius: var(--ds-radius-12); color: var(--color-heading); }
+.work-content { min-width: 0; }
+.work-category { color: var(--color-blue); font-size: var(--ds-font-13); font-weight: var(--ds-weight-semibold); line-height: var(--ds-line-default); }
+.work-results { display: flex; flex-wrap: wrap; gap: var(--ds-space-6) var(--ds-space-16); margin-top: var(--ds-space-16); color: var(--color-heading); font-size: var(--ds-font-14); line-height: var(--ds-line-reading-2); }
+.work-results strong { font-weight: var(--ds-weight-semibold); }
+.project-diagram { display: block; width: min(100%, calc(var(--ds-space-80) * 4)); height: auto; margin-bottom: var(--ds-space-16); overflow: visible; color: var(--color-body); font-family: var(--font-sans); font-size: var(--ds-font-12); font-weight: var(--ds-weight-medium); }
+.project-diagram-line { fill: none; stroke: var(--color-border); stroke-width: 1; }
+.project-diagram-before { fill: var(--ds-red-600); }
+.project-diagram-after { fill: var(--ds-green-600); }
+.project-diagram-api { fill: var(--color-blue); }
+.project-diagram text:not(.project-diagram-before):not(.project-diagram-after):not(.project-diagram-api) { fill: currentColor; }
 .work-index { font-size: var(--ds-font-13); font-weight: var(--ds-weight-medium); color: var(--color-muted); }
 .work-title { padding-right: var(--ds-space-12); font-size: var(--ds-font-20); font-weight: var(--ds-weight-semibold); line-height: var(--ds-line-default); letter-spacing: -.035em; word-break: keep-all; transition: color var(--ds-motion-medium) var(--ds-ease-out); }
 .work-action { position: absolute; top: var(--ds-layout-group-gap); right: 0; display: grid; width: var(--ds-icon-24); height: var(--ds-icon-24); place-items: center; color: var(--color-muted); transition: color var(--ds-motion-medium) var(--ds-ease-out), transform var(--ds-motion-medium) var(--ds-ease-out); }
