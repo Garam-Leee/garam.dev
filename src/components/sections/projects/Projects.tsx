@@ -13,7 +13,7 @@ const orderedProjects = [...careerProjects].sort((a, b) => (a.homeOrder ?? Infin
 
 export default function Projects() {
   const [category, setCategory] = useState<Category>("전체");
-  const visibleProjects = orderedProjects.map((project, index) => ({ project, index })).filter(({ project }) => category === "전체" || project.categories?.includes(category);
+  const visibleProjects = orderedProjects.map((project, index) => ({ project, index })).filter(({ project }) => category === "전체" || project.categories?.includes(category));
   return (
     <section id="projects" className="section-shell">
       <div className="section-container">
