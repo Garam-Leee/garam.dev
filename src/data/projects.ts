@@ -49,6 +49,27 @@ export const careerProjects: Project[] = [
       {
         kind: "table",
         title: "데이터 요청 구조 비교",
+        visual: {
+          mode: "compare",
+          lanes: [
+            {
+              label: "개선 전",
+              steps: [
+                { label: "화면별 데이터 요청" },
+                { label: "통합 API · 중복 요청" },
+                { label: "호출 의존성" },
+              ],
+            },
+            {
+              label: "개선 후",
+              steps: [
+                { label: "SSR 초기 데이터" },
+                { label: "도메인별 API" },
+                { label: "SWR 캐싱·재검증" },
+              ],
+            },
+          ],
+        },
         columns: ["개선 전", "개선 후"],
         rows: [
           {
@@ -141,6 +162,20 @@ export const careerProjects: Project[] = [
       {
         kind: "flow",
         title: "투표 요청과 데이터 갱신",
+        visual: {
+          mode: "flow",
+          lanes: [
+            {
+              label: "투표 처리",
+              steps: [
+                { label: "사용자 입력" },
+                { label: "중복 요청 방지" },
+                { label: "투표·집계 결과 반영" },
+                { label: "순위 UI 갱신" },
+              ],
+            },
+          ],
+        },
         steps: [
           {
             label: "사용자 입력",
@@ -253,6 +288,27 @@ export const careerProjects: Project[] = [
       {
         kind: "table",
         title: "데이터 조회 구조 비교",
+        visual: {
+          mode: "compare",
+          lanes: [
+            {
+              label: "개선 전",
+              steps: [
+                { label: "목록 조회" },
+                { label: "항목별 상세 API 요청" },
+                { label: "재귀 페이지네이션" },
+              ],
+            },
+            {
+              label: "개선 후",
+              steps: [
+                { label: "조회 상한 적용" },
+                { label: "ID 목록 Batch API" },
+                { label: "ID별 응답 매핑" },
+              ],
+            },
+          ],
+        },
         columns: ["개선 전", "개선 후"],
         rows: [
           {
@@ -338,11 +394,33 @@ export const careerProjects: Project[] = [
       {
         kind: "statement",
         title: "렌더링 전략",
+        visual: {
+          mode: "compare",
+          lanes: [
+            {
+              label: "CSR",
+              steps: [
+                { label: "초기 HTML" },
+                { label: "브라우저 렌더링" },
+                { label: "콘텐츠 표시" },
+              ],
+            },
+            {
+              label: "SSG",
+              steps: [
+                { label: "빌드 시 HTML 생성" },
+                { label: "정적 HTML 전달" },
+                { label: "주요 콘텐츠 표시" },
+              ],
+            },
+          ],
+        },
         text: "공통 콘텐츠 전달과 검색 접근성이 중요한 랜딩 페이지에 정적 페이지 생성 방식을 적용해 초기 HTML에서 주요 콘텐츠를 제공하도록 개선했습니다.",
       },
       {
         kind: "metrics",
         title: "검색 엔진 최적화",
+        scoreComparison: { before: 62, after: 91, max: 100 },
         items: [
           {
             value: "62 → 91점",
@@ -400,6 +478,23 @@ export const careerProjects: Project[] = [
       {
         kind: "table",
         title: "상담 상태와 사용자 안내",
+        visual: {
+          mode: "parallel",
+          lanes: [
+            {
+              label: "미디어 권한",
+              steps: [{ label: "권한 확인" }, { label: "권한 오류 안내" }],
+            },
+            {
+              label: "상담 연결",
+              steps: [{ label: "연결 상태 관리" }, { label: "로딩·상담 상태 표시" }],
+            },
+            {
+              label: "네트워크 오류",
+              steps: [{ label: "연결·재연결 상태 처리" }, { label: "연결 실패 및 오류 안내" }],
+            },
+          ],
+        },
         columns: ["상태 처리", "화면 대응"],
         rows: [
           {
@@ -472,6 +567,26 @@ export const careerProjects: Project[] = [
       {
         kind: "list",
         title: "정책과 검증의 적용 범위",
+        visual: {
+          mode: "parallel",
+          lanes: [
+            {
+              label: "접근 제어",
+              steps: [
+                { label: "사용자 역할 · API 권한" },
+                { label: "라우트 접근 · 메뉴·버튼 노출" },
+              ],
+            },
+            {
+              label: "폼 검증",
+              steps: [
+                { label: "React Hook Form" },
+                { label: "입력값 검증" },
+                { label: "제출 오류 처리" },
+              ],
+            },
+          ],
+        },
         columns: 2,
         items: [
           "라우트 접근 제어와 메뉴·버튼 노출 정책에 역할 및 API 권한을 반영했습니다.",

@@ -29,7 +29,7 @@ export function ProjectDetails({ project }: { project: Project }) {
       )}
 
       {caseStudy && (
-        <div className="mt-10">
+        <div className="mt-10 min-w-0">
           {caseStudy.map((block) => (
             <CaseStudyBlock key={block.title} block={block} />
           ))}

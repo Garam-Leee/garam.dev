@@ -1,5 +1,5 @@
 import { DataTable } from "@/components/ui/Primitives";
-import type { CaseBlock, CaseNode } from "@/types/case-study";
+import type { CaseBlock, CaseNode, CaseScoreComparison, CaseVisual } from "@/types/case-study";
 
 const listStyle = "list-disc space-y-2 pl-5 text-body marker:text-blue";
 const panelStyle = "case-study-panel rounded-lg border border-border bg-surface p-4";
@@ -10,7 +10,11 @@ export function CaseStudyBlock({ block }: { block: CaseBlock }) {
       <h2 className="mb-5 break-keep text-ds-24 font-semibold tracking-tight text-heading">
         {block.title}
       </h2>
+      {block.visual && <TechnicalVisual visual={block.visual} />}
       <BlockContent block={block} />
+      {block.kind === "metrics" && block.scoreComparison && (
+        <ScoreComparison score={block.scoreComparison} />
+      )}
     </section>
   );
 }
@@ -114,5 +118,59 @@ function NodeContent({ node }: { node: CaseNode }) {
         </div>
       )}
     </>
+  );
+}
+
+function TechnicalVisual({ visual }: { visual: CaseVisual }) {
+  return (
+    <figure className="tech-visual">
+      <figcaption className="tech-caption">기술 구조 · 개념도</figcaption>
+      <div className={`tech-lanes tech-lanes--${visual.mode}`}>
+        {visual.lanes.map((lane) => (
+          <div key={lane.label} className="tech-lane">
+            <h3 className="tech-lane-title">{lane.label}</h3>
+            <ol className="tech-steps">
+              {lane.steps.map((step, index) => (
+                <li key={`${index}-${step.label}`} className="tech-step">
+                  {index > 0 && (
+                    <span className="tech-arrow" aria-hidden="true">
+                      ↓
+                    </span>
+                  )}
+                  <div className="tech-node">
+                    <NodeContent node={step} />
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))}
+      </div>
+    </figure>
+  );
+}
+
+function ScoreComparison({ score }: { score: CaseScoreComparison }) {
+  if (!Number.isFinite(score.max) || score.max <= 0) return null;
+
+  return (
+    <figure className="tech-visual tech-score">
+      <figcaption className="tech-caption">Lighthouse SEO · {score.max}점 기준</figcaption>
+      {[
+        { label: "개선 전", value: score.before },
+        { label: "개선 후", value: score.after },
+      ].map(({ label, value }) => (
+        <div key={label} className="tech-score-row">
+          <span>{label}</span>
+          <div className="tech-score-track" aria-hidden="true">
+            <div
+              className="tech-score-fill"
+              style={{ width: `${Math.max(0, Math.min(100, (value / score.max) * 100))}%` }}
+            />
+          </div>
+          <strong>{value}점</strong>
+        </div>
+      ))}
+    </figure>
   );
 }
