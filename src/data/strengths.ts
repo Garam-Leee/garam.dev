@@ -2,14 +2,14 @@ type Strength = { title: string; description: string; icon: "Code2" | "Gauge" | 
 
 export const strengths: Strength[] = [
   {
-    "title": "공통 구조와 개발 환경 설계",
-    "description": "Atomic Design 기준으로 UI를 분리하고 모노레포에서 공통 컴포넌트·훅·유틸리티를 패키지로 관리했습니다. Storybook으로 사용 예시를 문서화하고 Next.js 보일러플레이트와 ESLint 규칙으로 구현 기준을 통일했습니다.",
+    "title": "공통 구조와 AI 활용 기준 설계",
+    "description": "Atomic Design과 모노레포 공통 패키지로 UI·훅·유틸리티를 관리하고 Storybook·ESLint로 구현 기준을 문서화했습니다. AI가 기존 디자인 시스템을 재사용하도록 컴포넌트 가이드와 에이전트 작업 흐름을 정리해 수정·미리보기·문서화·MR 작성까지 연결했습니다.",
     "icon": "Code2",
-    "metric": "Architecture",
+    "metric": "Architecture & AI",
     "tags": [
       "Atomic Design",
       "Monorepo",
-      "Storybook"
+      "AI Agent"
     ]
   },
   {
@@ -24,14 +24,14 @@ export const strengths: Strength[] = [
     ]
   },
   {
-    "title": "권한·입력·화면 상태 검증",
-    "description": "사용자 역할과 API 권한을 라우트 접근·메뉴·버튼 노출 정책에 연결했습니다. React Hook Form으로 입력 검증과 제출 오류를 처리하고, Canvas 좌표·크기·배치 영역을 검증해 잘못된 도면 상태를 막았습니다.",
+    "title": "보안 요구사항과 운영 상태 검증",
+    "description": "보안 감사에서 나온 여러 요구사항을 확인하고 관련 기능·정책을 수정했습니다. 역할별 접근 제어와 React Hook Form 입력 검증을 구현하고, Datadog RUM의 오류·사용자 세션으로 운영 문제를 재현해 수정 후 재발 여부를 확인했습니다.",
     "icon": "MessagesSquare",
-    "metric": "Reliability",
+    "metric": "Security & Reliability",
     "tags": [
       "접근 제어",
       "React Hook Form",
-      "Canvas"
+      "보안 감사 대응"
     ]
   },
   {

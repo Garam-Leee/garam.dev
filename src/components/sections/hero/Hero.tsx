@@ -11,10 +11,10 @@ type Answer = { text: string; href?: string; link?: string };
 type Message = { id: number; role: "visitor" | "garam"; text: string; href?: string; link?: string };
 
 const questions = [
-  { label: "어떤 일을 했나요?", answer: { text: "Next.js·TypeScript 기반 화면에서 SSR 데이터 페칭과 SWR 캐싱·재검증 구조를 설계했습니다. Atomic Design 기반 공통 UI·훅·유틸 패키지를 모노레포로 구성하고, Storybook과 ESLint로 구현 기준을 정리했습니다. 사용자 화면에서는 이미지 로딩·스크롤·읽기 상태를 관리했고, 운영 화면에서는 역할별 접근 제어와 React Hook Form 입력 검증을 구현했습니다.", href: "/experience", link: "경력 자세히 보기" } },
+  { label: "어떤 일을 했나요?", answer: { text: "Next.js·TypeScript 기반 화면에서 SSR 데이터 페칭과 SWR 캐싱·재검증 구조를 설계했습니다. Atomic Design 기반 공통 UI·훅·유틸 패키지를 모노레포로 구성하고, Storybook·ESLint와 AI 에이전트 가이드로 팀의 구현 기준을 정리했습니다. 운영 화면에서는 역할별 접근 제어와 입력 검증을 구현하고, 보안 감사 요구사항에 맞춰 관련 기능·정책을 수정했습니다.", href: "/experience", link: "경력 자세히 보기" } },
   { label: "문제를 어떻게 해결하나요?", answer: { text: "먼저 사용자 행동과 오류 기록을 확인해 증상을 재현하고, 요청 흐름과 화면 상태를 나눠 원인을 좁힙니다. 수정 범위가 API와 맞닿아 있으면 백엔드와 호출 구조를 조정하고, 배포 후에는 Datadog RUM으로 같은 오류가 다시 나타나는지 확인합니다.", href: "/#about", link: "기술을 쓰는 기준 보기" } },
   { label: "성능은 어떻게 개선했나요?", answer: { text: "먼저 네트워크 요청과 렌더링 경로를 확인했습니다. API를 도메인별로 분리하고 SWR 캐시 키·재검증과 호출 의존성을 정리해 중복 요청을 줄였습니다. 운영 화면의 개별 조회는 ID 기반 배치 요청과 응답 매핑으로 묶고, 연속 페이지네이션 호출도 제한했습니다. 이미지에는 WebP 변환·리사이징·프리로딩·지연 로딩을 적용하고, 무거운 화면은 코드 스플리팅과 동적 import로 분리했습니다. 주요 화면의 초기 로딩 시간은 약 2초 줄었습니다.", href: "/projects/shortz", link: "성능 개선 사례 보기" } },
-  { label: "어떤 기술을 쓰나요?", answer: { text: "React·Next.js·TypeScript가 주력입니다. 웹툰 플랫폼에서는 SSR과 SWR 캐싱·재검증으로 데이터 흐름을 설계하고, 모노레포 공통 패키지와 Storybook으로 UI 개발 기준을 만들었습니다. 실시간 상담에는 Agora SDK, 관리자 입력 검증에는 React Hook Form, 도면 편집에는 Canvas를 사용했습니다. SQL·GA4·Datadog RUM으로 운영 지표와 사용자 오류도 분석했습니다.", href: "/#about", link: "기술을 쓰는 기준 보기" } },
+  { label: "어떤 기술을 쓰나요?", answer: { text: "React·Next.js·TypeScript를 중심으로 일합니다. SSR·SSG와 SWR 캐싱·재검증으로 데이터 흐름을 설계하고, 모노레포 공통 패키지·Storybook·ESLint로 개발 기준을 정리했습니다. 디자인 시스템 맥락을 AI 작업 가이드에 담아 컴포넌트 수정과 문서화에도 활용했습니다. 관리자 화면에는 React Hook Form과 역할별 접근 제어를 적용했고, SQL·GA4·Datadog RUM으로 운영 지표와 오류를 분석했습니다.", href: "/#about", link: "기술을 쓰는 기준 보기" } },
   { label: "함께 이야기하고 싶어요", answer: { text: "좋아요. 아래 이메일로 연락해 주세요. 직접 답장드리겠습니다.", href: `mailto:${profile.email}`, link: "이메일 보내기" } },
 ] satisfies { label: string; answer: Answer }[];
 
