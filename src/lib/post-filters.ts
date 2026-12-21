@@ -4,11 +4,19 @@ export const POSTS_PER_PAGE = 6;
 
 export function queryPosts(
   posts: PostMeta[],
-  { tag = "", query = "", page = "1" }: { tag?: string; query?: string; page?: string } = {}
+  { tag = "", query = "", page = "1" }: { tag?: string; query?: string; page?: string } = {},
 ) {
-  const terms = query.normalize("NFKC").toLocaleLowerCase("ko-KR").trim().split(/\s+/).filter(Boolean);
+  const terms = query
+    .normalize("NFKC")
+    .toLocaleLowerCase("ko-KR")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
   const filtered = posts.filter((post) => {
-    const text = [post.title, post.description, ...post.tags].join(" ").normalize("NFKC").toLocaleLowerCase("ko-KR");
+    const text = [post.title, post.description, ...post.tags]
+      .join(" ")
+      .normalize("NFKC")
+      .toLocaleLowerCase("ko-KR");
     return (!tag || post.tags.includes(tag)) && terms.every((term) => text.includes(term));
   });
   const totalPages = Math.max(1, Math.ceil(filtered.length / POSTS_PER_PAGE));
@@ -22,7 +30,15 @@ export function queryPosts(
   };
 }
 
-export function postsHref({ tag = "", query = "", page = 1 }: { tag?: string; query?: string; page?: number }) {
+export function postsHref({
+  tag = "",
+  query = "",
+  page = 1,
+}: {
+  tag?: string;
+  query?: string;
+  page?: number;
+}) {
   const params = new URLSearchParams();
   if (tag) params.set("tag", tag);
   if (query) params.set("q", query);

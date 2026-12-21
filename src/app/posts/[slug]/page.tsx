@@ -49,15 +49,35 @@ export default async function PostPage({ params }: Props) {
           <p className="post-kicker">Writing</p>
           <h1>{post.title}</h1>
           <p className="post-deck">{post.description}</p>
-          <div className="post-meta"><span>이가람</span><span>{formatDate(post.date)}</span><span>{post.readingTime}분 읽기</span></div>
-          {post.tags.length > 0 && <div className="post-tags">{post.tags.map((tag) => <TagLink key={tag} href={`/posts?tag=${encodeURIComponent(tag)}`}>{tag}</TagLink>)}</div>}
+          <div className="post-meta">
+            <span>이가람</span>
+            <span>{formatDate(post.date)}</span>
+            <span>{post.readingTime}분 읽기</span>
+          </div>
+          {post.tags.length > 0 && (
+            <div className="post-tags">
+              {post.tags.map((tag) => (
+                <TagLink key={tag} href={`/posts?tag=${encodeURIComponent(tag)}`}>
+                  {tag}
+                </TagLink>
+              ))}
+            </div>
+          )}
         </div>
       </header>
 
       <div className="post-content-shell">
-        <article className="prose post-article" dangerouslySetInnerHTML={{ __html: post.contentHtml }} />
+        <article
+          className="prose post-article"
+          dangerouslySetInnerHTML={{ __html: post.contentHtml }}
+        />
         <section className="post-more" aria-label="다른 글">
-          <div className="post-more-heading"><h2>이어서 읽기</h2><ButtonLink href="/posts" variant="text" size={44}>모든 글 <ArrowUpRight size={17} aria-hidden="true" /></ButtonLink></div>
+          <div className="post-more-heading">
+            <h2>이어서 읽기</h2>
+            <ButtonLink href="/posts" variant="text" size={44}>
+              모든 글 <ArrowUpRight size={17} aria-hidden="true" />
+            </ButtonLink>
+          </div>
           <div className="post-more-grid">
             {prevPost && (
               <PostNavLink
@@ -81,20 +101,9 @@ export default async function PostPage({ params }: Props) {
   );
 }
 
-function PostNavLink({
-  href,
-  label,
-  title,
-}: {
-  href: string;
-  label: string;
-  title: string;
-}) {
+function PostNavLink({ href, label, title }: { href: string; label: string; title: string }) {
   return (
-    <Link
-      href={href}
-      className="post-next-card"
-    >
+    <Link href={href} className="post-next-card">
       <span>{label}</span>
       <strong>{title}</strong>
       <ArrowUpRight size={18} aria-hidden="true" />

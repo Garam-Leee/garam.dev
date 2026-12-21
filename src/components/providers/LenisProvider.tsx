@@ -1,21 +1,16 @@
 "use client";
 
-import { useReducedMotion } from "@/hooks/useReducedMotion";
-import Lenis from "lenis";
 import { useEffect } from "react";
 
-export default function LenisProvider({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+import Lenis from "lenis";
+
+import { useReducedMotion } from "@/hooks/useReducedMotion";
+
+export default function LenisProvider({ children }: { children: React.ReactNode }) {
   const reducedMotion = useReducedMotion();
 
   useEffect(() => {
-    if (
-      reducedMotion ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
+    if (reducedMotion || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       return;
     }
 

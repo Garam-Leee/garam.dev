@@ -26,7 +26,8 @@ interface ProjectBase {
   detailSections: { title: string; items: string[] }[];
 }
 
-export type Project = ProjectBase & (
-  | { caseStudy: [CaseBlock, ...CaseBlock[]]; problem?: never; result?: never }
-  | { caseStudy?: never; problem: string; result: string }
-);
+export type Project = ProjectBase &
+  (
+    | { caseStudy: [CaseBlock, ...CaseBlock[]]; problem?: never; result?: never }
+    | { caseStudy?: never; problem: string; result: string }
+  );

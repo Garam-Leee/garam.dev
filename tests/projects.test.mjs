@@ -13,7 +13,10 @@ test("projects have unique stable URL slugs and complete detail content", () => 
     }
     if (project.caseStudy) {
       assert.ok(project.caseStudy.length > 0, `${project.slug}: caseStudy`);
-      assert.ok(project.caseStudy.every((block) => block.title.trim()), `${project.slug}: caseStudy titles`);
+      assert.ok(
+        project.caseStudy.every((block) => block.title.trim()),
+        `${project.slug}: caseStudy titles`,
+      );
       assert.equal(project.problem, undefined);
       assert.equal(project.result, undefined);
     } else {

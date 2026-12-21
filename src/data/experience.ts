@@ -1,12 +1,13 @@
 export const experiences = [
   {
-    "company": "(주)재담미디어",
-    "homeRole": "웹툰 플랫폼 구조·데이터 흐름 설계와 운영 도구 개발",
-    "homeOutcome": "주요 화면 초기 로딩 약 2초 단축",
-    "role": "Frontend Engineer",
-    "period": "2023.06 ~ 2026.07",
-    "summary": "서비스 초기 멤버로 웹툰 플랫폼의 아키텍처·공통 패키지와 SSR 데이터 페칭을 설계하고, 뷰어 성능·인터랙션을 개선했습니다. 웹툰런 실시간 투표·순위 갱신과 KPI 대시보드·콘텐츠 편성 관리자를 개발·운영했습니다.",
-    "tools": [
+    company: "(주)재담미디어",
+    homeRole: "웹툰 플랫폼 구조·데이터 흐름 설계와 운영 도구 개발",
+    homeOutcome: "주요 화면 초기 로딩 약 2초 단축",
+    role: "Frontend Engineer",
+    period: "2023.06 ~ 2026.07",
+    summary:
+      "서비스 초기 멤버로 웹툰 플랫폼의 아키텍처·공통 패키지와 SSR 데이터 페칭을 설계하고, 뷰어 성능·인터랙션을 개선했습니다. 웹툰런 실시간 투표·순위 갱신과 KPI 대시보드·콘텐츠 편성 관리자를 개발·운영했습니다.",
+    tools: [
       "Next.js",
       "TypeScript",
       "SWR",
@@ -17,17 +18,17 @@ export const experiences = [
       "SQL",
       "Datadog RUM",
       "Elastic",
-      "GA4"
+      "GA4",
     ],
-    "achievements": [
+    achievements: [
       "API 중복 요청 제거와 데이터 관리 구조 개선으로 주요 화면 초기 로딩 시간 약 2초 단축",
       "WebP 변환·이미지 리사이징과 Skeleton UI로 콘텐츠 로딩 경험 개선",
       "Datadog RUM 기반 성능·오류 분석으로 간헐적인 뷰어 애니메이션 오류와 운영 장애 해결",
       "실시간 투표·순위 갱신과 중복 요청 방지·성능 개선으로 동시 접속 환경의 서비스 안정성 향상",
       "엑셀 수작업 지표 관리를 웹 대시보드로 전환하고 KPI 일일 리포트 체계 구축",
-      "사용자 행동·광고 성과 분석을 통한 콘텐츠 노출·편성 개선으로 전 분기 대비 서비스 매출 약 27% 증가에 기여"
+      "사용자 행동·광고 성과 분석을 통한 콘텐츠 노출·편성 개선으로 전 분기 대비 서비스 매출 약 27% 증가에 기여",
     ],
-    "responsibilities": [
+    responsibilities: [
       "서비스 초기 멤버로 Atomic Design 기반 프론트엔드 아키텍처 설계와 모노레포 공통 UI·유틸리티·훅 패키지 구축",
       "Next.js·TypeScript·SWR 기반 메인·작품 상세·뷰어·편성 화면 개발과 SSR 데이터 페칭 구조 설계",
       "백엔드 개발자와 협업해 통합 API를 도메인별로 분리하고 SWR 캐싱·재검증과 호출 의존성 최적화",
@@ -37,86 +38,72 @@ export const experiences = [
       "Storybook 문서화, Next.js 보일러플레이트·ESLint 규칙으로 개발 환경 표준화",
       "웹툰런 투표·집계·순위·결과 업데이트, 중복 투표·API 요청 방지와 동시 접속 증가에 대응한 요청·렌더링 최적화",
       "SQL 조회·집계 최적화와 핵심 KPI 정의, 서비스 운영 대시보드 설계·개발 및 조회수·광고 클릭·유입 경로·결제 전환율·사용자 특성 시각화",
-      "기간별 조회·필터링과 Elastic·Datadog·GA4 사용자 행동 분석, 콘텐츠 편성 관리자 개발·운영"
-    ]
+      "기간별 조회·필터링과 Elastic·Datadog·GA4 사용자 행동 분석, 콘텐츠 편성 관리자 개발·운영",
+    ],
   },
   {
-    "company": "(주)블루앤트",
-    "homeRole": "비대면 진료·상담 서비스와 역할별 관리자 화면 개발",
-    "homeOutcome": "랜딩 페이지 SEO 점수 62 → 91 개선",
-    "role": "Frontend Engineer",
-    "period": "2022.05.23 ~ 2023.06.13",
-    "summary": "비대면 진료·심리상담 플랫폼과 역할별 관리자 시스템을 개발했습니다. 렌더링·요청 최적화와 실시간 연결·권한·입력 검증을 담당했습니다.",
-    "tools": [
-      "React",
-      "TypeScript",
-      "SWR",
-      "SSG",
-      "Agora SDK",
-      "React Hook Form"
-    ],
-    "achievements": [
+    company: "(주)블루앤트",
+    homeRole: "비대면 진료·상담 서비스와 역할별 관리자 화면 개발",
+    homeOutcome: "랜딩 페이지 SEO 점수 62 → 91 개선",
+    role: "Frontend Engineer",
+    period: "2022.05.23 ~ 2023.06.13",
+    summary:
+      "비대면 진료·심리상담 플랫폼과 역할별 관리자 시스템을 개발했습니다. 렌더링·요청 최적화와 실시간 연결·권한·입력 검증을 담당했습니다.",
+    tools: ["React", "TypeScript", "SWR", "SSG", "Agora SDK", "React Hook Form"],
+    achievements: [
       "주요 랜딩 페이지 Lighthouse SEO 점수 62점 → 91점 개선",
       "수백만 명 규모의 사용자가 이용하는 서비스 안정화와 핵심 기능 개선에 기여",
       "신규 심리상담 서비스 런칭·안정화 및 연결·권한 오류 안내 체계 구축",
       "역할 기반 권한 정책과 입력 검증으로 운영 데이터 정합성·관리 안정성 개선",
-      "공통 컴포넌트와 화면 패턴 재사용으로 어드민 개발·유지보수 효율 개선"
+      "공통 컴포넌트와 화면 패턴 재사용으로 어드민 개발·유지보수 효율 개선",
     ],
-    "responsibilities": [
+    responsibilities: [
       "예약·병원 검색·후기 기능 개발·운영과 SWR 캐싱·재검증 적용",
       "이미지·폰트 최적화, 코드 스플리팅과 랜딩 페이지 CSR → SSG 전환",
       "사용자 행동 데이터·VOC 기반 로딩·오류 UI 개선 및 KB헬스케어 인수 후 기능 고도화",
       "Agora SDK 기반 음성·영상 상담과 카메라·마이크 권한, 연결·재연결·네트워크 오류 처리",
       "병원·상담사·파트너사·운영자용 라우트·메뉴·버튼 접근 정책 구현",
-      "React Hook Form 입력 검증·예외 처리와 공통 컴포넌트 설계"
-    ]
+      "React Hook Form 입력 검증·예외 처리와 공통 컴포넌트 설계",
+    ],
   },
   {
-    "company": "주식회사 하이컴텍",
-    "homeRole": "건축 ERP의 Canvas 도면 편집 기능 개발",
-    "homeOutcome": "창호 배치 검증으로 잘못된 도면 상태 방지",
-    "role": "Frontend Engineer",
-    "period": "2022.02.07 ~ 2022.05.19",
-    "summary": "삼익가구 건축 ERP의 자재·견적·프로젝트 관리와 Canvas 기반 도면 편집 기능을 개발·유지보수했습니다.",
-    "tools": [
-      "React",
-      "Canvas",
-      "좌표 변환",
-      "Drag & Drop"
-    ],
-    "achievements": [
+    company: "주식회사 하이컴텍",
+    homeRole: "건축 ERP의 Canvas 도면 편집 기능 개발",
+    homeOutcome: "창호 배치 검증으로 잘못된 도면 상태 방지",
+    role: "Frontend Engineer",
+    period: "2022.02.07 ~ 2022.05.19",
+    summary:
+      "삼익가구 건축 ERP의 자재·견적·프로젝트 관리와 Canvas 기반 도면 편집 기능을 개발·유지보수했습니다.",
+    tools: ["React", "Canvas", "좌표 변환", "Drag & Drop"],
+    achievements: [
       "Canvas 기반 창호 배치·위치 조정 등 도면 편집 작업 지원",
-      "크기·위치·배치 가능 영역 검증으로 잘못된 도면 배치 방지 및 데이터 정합성 개선"
+      "크기·위치·배치 가능 영역 검증으로 잘못된 도면 배치 방지 및 데이터 정합성 개선",
     ],
-    "responsibilities": [
+    responsibilities: [
       "React 기반 ERP 자재·견적·프로젝트 관리 기능 개발·유지보수",
       "좌표 변환·드래그 앤 드롭 기반 창호 배치와 실시간 위치 업데이트",
       "Canvas 확대·축소·이동, 창호 선택·이동·삭제 인터랙션 구현",
-      "사이드바·Canvas 상태 연동, 크기·위치·배치 영역 검증 및 현업 요구사항 반영"
-    ]
+      "사이드바·Canvas 상태 연동, 크기·위치·배치 영역 검증 및 현업 요구사항 반영",
+    ],
   },
   {
-    "company": "(주)바로에이아이",
-    "homeRole": "Private Cloud 대시보드와 대학별 어드민 UI 개발",
-    "homeOutcome": "공통 UI·개발 규칙으로 화면과 협업 기준 정리",
-    "role": "Frontend & UI Developer",
-    "period": "2021.07.19 ~ 2022.01.31",
-    "summary": "React 기반 Private Cloud 운영 대시보드와 어드민을 개발하고, 대학별 UI와 팀의 공통 개발 기준을 정리했습니다.",
-    "tools": [
-      "React",
-      "시맨틱 HTML",
-      "CSS",
-      "공통 컴포넌트"
-    ],
-    "achievements": [
+    company: "(주)바로에이아이",
+    homeRole: "Private Cloud 대시보드와 대학별 어드민 UI 개발",
+    homeOutcome: "공통 UI·개발 규칙으로 화면과 협업 기준 정리",
+    role: "Frontend & UI Developer",
+    period: "2021.07.19 ~ 2022.01.31",
+    summary:
+      "React 기반 Private Cloud 운영 대시보드와 어드민을 개발하고, 대학별 UI와 팀의 공통 개발 기준을 정리했습니다.",
+    tools: ["React", "시맨틱 HTML", "CSS", "공통 컴포넌트"],
+    achievements: [
       "UI 가이드·개발 규칙 표준화로 화면 일관성과 협업 기준 마련",
-      "공통 UI 재사용과 업무 문서화로 반복 작업 감소·유지보수 효율 개선"
+      "공통 UI 재사용과 업무 문서화로 반복 작업 감소·유지보수 효율 개선",
     ],
-    "responsibilities": [
+    responsibilities: [
       "Private Cloud 운영 대시보드·어드민 화면 개발·유지보수",
       "시맨틱 HTML과 웹 표준을 고려한 마크업·CSS 퍼블리싱",
       "대학별 브랜드 컬러·디자인 요구사항에 따른 어드민 UI 커스터마이징",
-      "화면 구성·UI 정책 정의, 퍼블리싱 가이드·업무 매뉴얼·팀 개발 규칙 수립"
-    ]
-  }
+      "화면 구성·UI 정책 정의, 퍼블리싱 가이드·업무 매뉴얼·팀 개발 규칙 수립",
+    ],
+  },
 ];

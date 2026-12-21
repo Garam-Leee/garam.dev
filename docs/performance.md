@@ -10,13 +10,13 @@
 
 ## Results
 
-| Metric | Before median | After median |
-| --- | ---: | ---: |
-| Performance score | 69 | 68 |
-| LCP | 4,373 ms | 4,300 ms |
-| CLS | 0.0230 | 0 |
-| TBT | 136 ms | 167 ms |
-| Speed Index | 29,192 ms | 28,819 ms |
+| Metric            | Before median | After median |
+| ----------------- | ------------: | -----------: |
+| Performance score |            69 |           68 |
+| LCP               |      4,373 ms |     4,300 ms |
+| CLS               |        0.0230 |            0 |
+| TBT               |        136 ms |       167 ms |
+| Speed Index       |     29,192 ms |    28,819 ms |
 
 Layout shift was eliminated in all three candidate runs. LCP changed only slightly, and the score and TBT did not improve. Do not interpret this change as a demonstrated overall speed improvement.
 

@@ -11,7 +11,8 @@ export type CaseBlock = { title: string } & (
   | { kind: "flow"; steps: CaseNode[] }
   | { kind: "causes"; roots: CaseNode[] }
   | { kind: "table"; columns: string[]; rows: { label: string; cells: string[] }[] }
-  | { kind: "matrix"; cells: [
-      { items: string[] }, { items: string[] }, { items: string[] }, { items: string[] },
-    ] }
+  | {
+      kind: "matrix";
+      cells: [{ items: string[] }, { items: string[] }, { items: string[] }, { items: string[] }];
+    }
 );

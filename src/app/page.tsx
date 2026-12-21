@@ -11,10 +11,10 @@ export default function Home() {
     <LenisProvider>
       <Nav />
       <main className="portfolio-main">
-          <Hero />
-          <Projects />
-          <About />
-          <Experience />
+        <Hero />
+        <Projects />
+        <About />
+        <Experience />
       </main>
       <Footer />
     </LenisProvider>

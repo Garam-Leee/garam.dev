@@ -16,20 +16,24 @@ export function loadTypeScript(file, mocks = {}) {
     },
   });
   const exports = {};
-  vm.runInNewContext(outputText, {
-    exports,
-    process,
-    console,
-    URL,
-    URLSearchParams,
-    require: (name) => {
-      if (mocks[name]) return mocks[name];
-      if (name.startsWith(".")) {
-        const target = path.resolve(path.dirname(file), `${name}.ts`);
-        if (fs.existsSync(target)) return loadTypeScript(target, mocks);
-      }
-      return require(name);
+  vm.runInNewContext(
+    outputText,
+    {
+      exports,
+      process,
+      console,
+      URL,
+      URLSearchParams,
+      require: (name) => {
+        if (mocks[name]) return mocks[name];
+        if (name.startsWith(".")) {
+          const target = path.resolve(path.dirname(file), `${name}.ts`);
+          if (fs.existsSync(target)) return loadTypeScript(target, mocks);
+        }
+        return require(name);
+      },
     },
-  }, { filename: file });
+    { filename: file },
+  );
   return exports;
 }
