@@ -1,6 +1,12 @@
+
 import type { CaseBlock } from "./case-study";
 
-export type ProjectDomain = "웹툰" | "운영 도구" | "기업 사이트" | "헬스케어" | "개인 프로젝트";
+export type ProjectDomain =
+  | "웹툰"
+  | "운영 도구"
+  | "기업 사이트"
+  | "헬스케어"
+  | "개인 프로젝트";
 
 interface ProjectBase {
   slug: string;
@@ -14,12 +20,28 @@ interface ProjectBase {
   tools: string[];
   team: string;
   period: string;
-  relatedLinks: { label: string; href?: string }[];
+  relatedLinks: {
+    label: string;
+    href?: string;
+  }[];
   summary: string;
-  detailSections: { title: string; items: string[] }[];
+  detailSections: {
+    title: string;
+    items: string[];
+  }[];
 }
 
-export type Project = ProjectBase & (
-  | { caseStudy: [CaseBlock, ...CaseBlock[]]; problem?: never; result?: never }
-  | { caseStudy?: never; problem: string; result: string }
-);
+type ProjectCaseStudy = {
+  caseStudy: [CaseBlock, ...CaseBlock[]];
+  problem?: string;
+  result?: string;
+};
+
+type ProjectOverview = {
+  caseStudy?: never;
+  problem: string;
+  result: string;
+};
+
+export type Project = ProjectBase &
+  (ProjectCaseStudy | ProjectOverview);
