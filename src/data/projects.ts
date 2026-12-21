@@ -31,55 +31,26 @@ export const careerProjects: Project[] = [
     "relatedLinks": [
       {
         "label": "웹툰 플랫폼 개발 및 운영"
+      },
+      {
+        "label": "Atomic Design 도입 회고",
+        "href": "/posts/atomic-design"
+      },
+      {
+        "label": "Datadog 활용 글",
+        "href": "/posts/datadog"
       }
     ],
-    "summary": "서비스 초기 멤버로 Atomic Design 기반 아키텍처와 모노레포 공통 UI·유틸리티·훅 패키지를 구축했습니다. SSR 데이터 페칭과 뷰어 성능을 개선해 초기 로딩 약 2초 단축, CSS 번들 크기 22% 감소, SEO 점수 57→96을 달성했습니다.",
+    "summary": "서비스 초기 구축 멤버로 참여하여 메인, 작품 상세, 뷰어, 편성 등 주요 서비스 화면을 개발했습니다. 확장 가능한 프론트엔드 구조를 설계하고 초기 렌더링, 데이터 요청 및 개발 환경을 개선했습니다.",
     "caseStudy": [
       {
-        "kind": "statement",
-        "title": "문제",
-        "text": "메인·작품 상세·뷰어 화면에서 같은 데이터를 중복 요청하고, 앞선 응답을 기다린 뒤 다음 API를 호출하는 흐름이 초기 로딩을 지연시켰습니다."
-      },
-      {
-        "kind": "list",
-        "title": "개선 목표",
-        "columns": 2,
-        "items": [
-          "통합 API를 도메인별로 분리하고 요청 의존성과 SWR 캐시·재검증 흐름을 정리합니다.",
-          "이미지 로딩과 읽기 상태를 분리해 뷰어의 콘텐츠 표시와 오류 대응을 개선합니다."
-        ]
-      },
-      {
-        "kind": "table",
-        "title": "데이터 요청 구조 비교",
-        "columns": [
-          "개선 전",
-          "개선 후"
-        ],
-        "rows": [
-          {
-            "label": "API 구성",
-            "cells": [
-              "통합 API",
-              "도메인별 API"
-            ]
-          },
-          {
-            "label": "요청 관리",
-            "cells": [
-              "중복 요청과 호출 의존성",
-              "SWR 캐싱·재검증과 호출 의존성 최적화"
-            ]
-          }
-        ]
-      },
-      {
         "kind": "metrics",
-        "title": "개선 결과",
+        "title": "Key Results",
+        "variant": "plain",
         "items": [
           {
             "value": "약 2초 단축",
-            "label": "주요 화면 초기 로딩 시간"
+            "label": "초기 로딩 시간"
           },
           {
             "value": "22% 감소",
@@ -92,46 +63,44 @@ export const careerProjects: Project[] = [
         ]
       },
       {
-        "kind": "list",
-        "title": "운영과 사용자 경험",
-        "items": [
-          "이미지 프리로딩·지연 로딩, WebP 변환·리사이징과 Skeleton UI를 적용해 뷰어의 대기 상태를 명확히 했습니다.",
-          "Datadog RUM의 사용자 오류 기록을 바탕으로 간헐적인 뷰어 애니메이션 오류를 추적해 해결했습니다."
-        ]
+        "kind": "statement",
+        "title": "Architecture — 서비스 확장을 고려한 구조 설계",
+        "text": "기능 확장에 따른 코드 중복과 유지보수 부담을 줄이기 위해 Atomic Design 기반 UI 구조를 적용했습니다. 모노레포를 통해 공통 패키지를 관리하고 재사용 가능한 개발 환경을 구성했습니다.",
+        "diagram": "architecture"
+      },
+      {
+        "kind": "statement",
+        "title": "Rendering — 초기 콘텐츠 전달 개선",
+        "text": "Next.js의 SSR을 활용하여 초기 HTML에 주요 콘텐츠를 포함하도록 구성했습니다. 메인 및 작품 상세 페이지의 초기 콘텐츠 전달과 검색 엔진 최적화를 고려한 렌더링 전략을 적용했습니다."
+      },
+      {
+        "kind": "statement",
+        "title": "Data Fetching — 데이터 요청 및 캐싱 최적화",
+        "text": "API 요청 로직을 도메인 단위로 분리하고 SWR 기반 캐싱 및 재검증을 적용했습니다. 캐시 재사용을 통해 중복 네트워크 요청을 줄이고 데이터 관리의 일관성을 개선했습니다.",
+        "diagram": "data-fetching"
+      },
+      {
+        "kind": "statement",
+        "title": "Performance — 초기 로딩 및 리소스 최적화",
+        "text": "이미지 콘텐츠 비중이 높은 서비스 특성을 고려하여 리소스 로딩과 CSS 번들을 최적화했습니다. 초기 렌더링 및 데이터 요청 구조를 함께 개선하여 사용자 대기 시간을 줄였습니다."
+      },
+      {
+        "kind": "statement",
+        "title": "Developer Experience — 개발 환경 표준화",
+        "text": "Storybook 기반 컴포넌트 관리, Next.js 보일러플레이트, ESLint 코드 규칙을 구성하여 일관된 개발 및 협업 환경을 마련했습니다."
+      },
+      {
+        "kind": "statement",
+        "title": "Observability — 모니터링 도입과 활용",
+        "text": "실제 사용자 환경의 성능과 오류를 파악하기 위해 Datadog RUM 도입 가능성을 검토하고 POC를 진행했습니다. 이후 사용자 오류 기록을 분석해 뷰어 애니메이션 오류와 운영 문제를 추적했습니다."
+      },
+      {
+        "kind": "statement",
+        "title": "Retrospective",
+        "text": "서비스 초기 구축부터 운영까지 경험하며 개별 기능 구현뿐 아니라 구조적 확장성, 성능, 유지보수성을 함께 고려하는 개발 역량을 쌓았습니다."
       }
     ],
-    "detailSections": [
-      {
-        "title": "아키텍처와 개발 환경 표준화",
-        "items": [
-          "서비스 초기 멤버로 참여해 Atomic Design 기반 프론트엔드 아키텍처를 설계하고, 모노레포 환경의 공통 UI·유틸리티·훅 패키지를 구축했습니다.",
-          "Next.js·TypeScript·SWR 기반 웹툰 메인·작품 상세·뷰어·편성 화면을 개발하고 SSR 데이터 페칭 구조를 설계했습니다.",
-          "Storybook 컴포넌트 문서화, Next.js 보일러플레이트 제작과 ESLint 규칙 도입으로 개발 환경을 표준화했습니다."
-        ]
-      },
-      {
-        "title": "API·캐싱·콘텐츠 로딩 최적화",
-        "items": [
-          "백엔드 개발자와 협업해 통합 API를 도메인별로 분리하고, SWR 캐싱·재검증과 호출 의존성을 최적화했습니다.",
-          "이미지 프리로딩·지연 로딩, 코드 스플리팅과 동적 import로 웹툰 뷰어·주요 화면의 성능을 최적화했습니다.",
-          "WebP 변환·이미지 리사이징과 Skeleton UI를 적용해 콘텐츠 로딩 경험을 개선했습니다.",
-          "API 중복 요청 제거와 데이터 관리 구조 개선으로 주요 화면 초기 로딩 시간을 약 2초 단축했습니다."
-        ]
-      },
-      {
-        "title": "모바일·PC 뷰어 인터랙션과 읽기 상태",
-        "items": [
-          "모바일·PC별 뷰어 인터랙션과 스크롤·읽기 상태 관리를 구현했습니다.",
-          "회차 이동·이어보기와 이미지 로딩 예외 처리를 구현했습니다."
-        ]
-      },
-      {
-        "title": "성능·오류 분석과 운영 대응",
-        "items": [
-          "Datadog RUM 기반 성능·오류 분석으로 간헐적인 뷰어 애니메이션 오류와 운영 장애를 추적하고 해결했습니다."
-        ]
-      }
-    ]
+    "detailSections": []
   },
   {
     "slug": "webtoon-run",

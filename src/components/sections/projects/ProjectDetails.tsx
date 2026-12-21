@@ -20,7 +20,7 @@ export function ProjectDetails({ project }: { project: Project }) {
         </div>
       )}
 
-      <section className="mt-6">
+      {project.detailSections.length > 0 && <section className="mt-6">
         <h2 className="px-1 text-ds-18 font-bold tracking-[-0.035em] text-heading">
           상세 내용
         </h2>
@@ -46,7 +46,7 @@ export function ProjectDetails({ project }: { project: Project }) {
             </GlassPanel>
           ))}
         </div>
-      </section>
+      </section>}
     </>
   );
 }

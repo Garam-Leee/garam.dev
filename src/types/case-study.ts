@@ -5,9 +5,9 @@ export interface CaseNode {
 }
 
 export type CaseBlock = { title: string } & (
-  | { kind: "statement"; text: string }
+  | { kind: "statement"; text: string; diagram?: "architecture" | "data-fetching" }
   | { kind: "list"; items: string[]; columns?: 1 | 2 }
-  | { kind: "metrics"; items: { value: string; label: string }[] }
+  | { kind: "metrics"; items: { value: string; label: string }[]; variant?: "plain" }
   | { kind: "flow"; steps: CaseNode[] }
   | { kind: "causes"; roots: CaseNode[] }
   | { kind: "table"; columns: string[]; rows: { label: string; cells: string[] }[] }

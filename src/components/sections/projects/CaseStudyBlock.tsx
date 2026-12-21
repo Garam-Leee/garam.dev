@@ -1,5 +1,6 @@
 import type { CaseBlock, CaseNode } from "@/types/case-study";
 import { DataTable } from "@/components/ui/Primitives";
+import { ShortzDiagram } from "./ShortzDiagram";
 
 const listStyle = "list-disc space-y-2 pl-5 text-body marker:text-blue";
 const panelStyle = "case-study-panel rounded-lg border border-border bg-surface p-4";
@@ -16,12 +17,20 @@ export function CaseStudyBlock({ block }: { block: CaseBlock }) {
 function BlockContent({ block }: { block: CaseBlock }) {
   switch (block.kind) {
     case "statement":
-      return <p className="max-w-[66ch] break-keep leading-8 text-body">{block.text}</p>;
+      return <><p className="max-w-[66ch] break-keep leading-8 text-body">{block.text}</p>{block.diagram && <ShortzDiagram kind={block.diagram} />}</>;
     case "list":
       return <ul className={block.columns === 2 ? "grid list-disc gap-x-10 gap-y-3 pl-5 text-body marker:text-blue sm:grid-cols-2" : listStyle}>
         {block.items.map((item) => <li key={item} className="break-keep leading-7">{item}</li>)}
       </ul>;
     case "metrics":
+      if (block.variant === "plain") {
+        return <dl className="grid gap-6 sm:grid-cols-3">
+          {block.items.map(({ label, value }) => <div key={label}>
+            <dt className="text-ds-14 text-body">{label}</dt>
+            <dd className="mt-2 text-ds-32 font-semibold tracking-tight text-heading">{value}</dd>
+          </div>)}
+        </dl>;
+      }
       return <dl className="grid gap-3 sm:grid-cols-[repeat(auto-fit,minmax(180px,1fr))]">
         {block.items.map(({ label, value }) => <div key={label} className={panelStyle}>
           <dt className="text-ds-14 text-body">{label}</dt>
