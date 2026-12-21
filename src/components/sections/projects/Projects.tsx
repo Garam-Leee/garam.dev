@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 import { Chip, ItemList, ListItem } from "@/components/ui/Primitives";
-import { careerProjects } from "@/data/projects";
+import type { ProjectSummary } from "@/types/project";
 
 import { ProjectCard } from "./ProjectCard";
 
@@ -21,9 +21,9 @@ const projectCategories: Record<string, Exclude<Category, "전체">> = {
   "private-cloud": "구조",
 };
 
-export default function Projects() {
+export default function Projects({ projects }: { projects: ProjectSummary[] }) {
   const [category, setCategory] = useState<Category>("전체");
-  const visibleProjects = careerProjects
+  const visibleProjects = projects
     .map((project, index) => ({ project, index }))
     .filter(({ project }) => category === "전체" || projectCategories[project.slug] === category);
   return (
@@ -37,7 +37,7 @@ export default function Projects() {
           <p className="section-intro">
             구조 설계부터 성능 개선, 실시간 연결까지.
             <br />
-            경력에서 직접 다룬 {careerProjects.length}가지 기술 과제입니다.
+            경력에서 직접 다룬 {projects.length}가지 기술 과제입니다.
           </p>
         </header>
         <div className="work-filters" role="group" aria-label="기술 사례 분류">

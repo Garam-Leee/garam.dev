@@ -1,9 +1,9 @@
 import { ArrowUpRight } from "lucide-react";
 
 import { ListItemLink } from "@/components/ui/Primitives";
-import type { Project } from "@/types/project";
+import type { ProjectSummary } from "@/types/project";
 
-export function ProjectCard({ project, index }: { project: Project; index: number }) {
+export function ProjectCard({ project, index }: { project: ProjectSummary; index: number }) {
   return (
     <ListItemLink href={"/projects/" + project.slug} className="work-card">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 sm:block">

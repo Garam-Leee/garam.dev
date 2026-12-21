@@ -38,3 +38,8 @@ type ProjectOverview = {
 };
 
 export type Project = ProjectBase & (ProjectCaseStudy | ProjectOverview);
+
+export type ProjectSummary = Pick<
+  Project,
+  "slug" | "company" | "domain" | "title" | "description" | "tools"
+>;
