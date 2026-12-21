@@ -104,8 +104,8 @@ export default function Hero() {
           <div className="hero-introduction-heading">
             <span className="hero-profile" aria-hidden="true"><Image src="/garam-chat-avatar.webp" alt="" width={72} height={72} priority /><span className="hero-profile-status" /></span>
             <div className="hero-heading-copy">
-              <h1 lang="en"><span className="hero-headline-line">I&apos;m <span className="hero-name">Garam Lee</span> — based in Seoul.</span><span className="hero-headline-line">I make complex services feel <em>clear and reliable.</em></span></h1>
-              <p>웹툰·헬스케어·운영 도구에서 구조를 설계하고 성능과 안정성을 개선해왔습니다.</p>
+              <h1 lang="en"><span className="hero-headline-line">I&apos;m <span className="hero-name">Garam Lee</span> — Frontend Engineer based in Seoul.</span><span className="hero-headline-line">I make complex services feel <em>clear and reliable.</em></span></h1>
+              <p>서비스의 초기 구축부터 운영까지, 복잡한 프론트엔드 구조를 정리하고 성능과 사용자 경험을 개선합니다.</p>
             </div>
           </div>
         ) : (
