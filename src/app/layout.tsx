@@ -3,6 +3,7 @@ import "@/styles/content-ui.css";
 import "@/styles/fonts.css";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata, Viewport } from "next";
+import Footer from "@/components/sections/Footer";
 import { siteUrl, absoluteUrl } from "@/lib/site";
 import { profile } from "@/data/profile";
 
@@ -62,6 +63,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="ko" suppressHydrationWarning>
       <body>
         {children}
+        <Footer />
         <SpeedInsights />
       </body>
     </html>

@@ -21,6 +21,9 @@ html {
 }
 
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
   margin: 0;
   overflow-x: hidden;
   background: var(--color-page);
@@ -109,6 +112,7 @@ a {
   --radius-tag: var(--ds-radius-6);
 }
 .portfolio-main {
+  flex: 1;
   background: var(--ds-background);
 }
 .hero-section {
@@ -118,7 +122,7 @@ a {
   padding: var(--ds-space-80) var(--ds-space-24);
 }
 .section-container {
-  max-width: 1000px;
+  max-width: var(--ds-width-portfolio);
   margin-inline: auto;
 }
 .section-heading {
@@ -134,7 +138,7 @@ a {
   color: var(--color-muted);
 }
 .section-title {
-  margin-top: 18px;
+  margin-top: var(--ds-space-16);
   font-size: clamp(1.9rem, 4vw, 2.7rem);
   font-weight: var(--ds-weight-semibold);
   line-height: var(--ds-line-reading-3);
@@ -340,7 +344,7 @@ footer[id] {
   color: var(--ds-static-white);
 }
 .contact-panel {
-  max-width: 1000px;
+  max-width: var(--ds-width-portfolio);
   margin-inline: auto;
 }
 .contact-panel a {
@@ -358,10 +362,10 @@ footer[id] {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 72px;
+  min-height: calc(var(--ds-space-64) + var(--ds-space-8));
   max-width: 1080px;
   margin-inline: auto;
-  padding-inline: 24px;
+  padding-inline: var(--ds-space-24);
 }
 .site-header--home {
   border-bottom-color: transparent;
@@ -374,7 +378,7 @@ footer[id] {
   background: color-mix(in srgb, var(--ds-background) 72%, transparent);
   -webkit-backdrop-filter: blur(18px) saturate(1.2);
   backdrop-filter: blur(18px) saturate(1.2);
-  box-shadow: 0 6px 24px color-mix(in srgb, var(--ds-static-black) 5%, transparent);
+  box-shadow: var(--ds-shadow-floating);
 }
 .site-header--home .nav-link {
   border-radius: var(--ds-radius-circle);
@@ -423,8 +427,8 @@ footer[id] {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 52px;
-  padding: 14px 18px;
+  min-height: var(--ds-control-height);
+  padding: var(--ds-space-12) var(--ds-space-20);
   border-radius: var(--ds-radius-8);
   color: var(--color-heading);
   font-size: var(--ds-font-14);
@@ -541,20 +545,20 @@ footer[id] {
   }
   .career-summary {
     grid-template-columns: 180px minmax(0, 1fr) 32px;
-    column-gap: 32px;
+    column-gap: var(--ds-space-32);
   }
   .career-summary--no-icon {
     grid-template-columns: minmax(0, 1fr);
   }
   .contact-shell {
-    padding: 72px 40px 40px;
+    padding: 72px var(--ds-space-40) var(--ds-space-40);
   }
   .contact-panel {
-    max-width: 1000px;
+    max-width: var(--ds-width-portfolio);
     margin-inline: auto;
   }
   .site-header-inner {
-    padding-inline: 40px;
+    padding-inline: var(--ds-space-40);
   }
 }
 @media (min-width: 768px) {

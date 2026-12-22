@@ -38,7 +38,7 @@
   min-width: 0;
 }
 .hero-introduction h1 {
-  max-width: 1000px;
+  max-width: var(--ds-width-portfolio);
   color: var(--color-heading);
   font-family: Arial, var(--font-sans), sans-serif;
   font-size: clamp(var(--ds-font-40), 4vw, 4rem);

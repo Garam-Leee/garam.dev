@@ -35,7 +35,7 @@ export default async function ProjectPage({ params }: Props) {
     <>
       <Nav />
       <main className="detail-page">
-        <article className="mx-auto max-w-[900px]">
+        <article className="case-study-container mx-auto">
           <Breadcrumb
             items={[{ label: "기술 사례", href: "/#projects" }, { label: project.title }]}
           />

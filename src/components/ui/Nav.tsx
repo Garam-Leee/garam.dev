@@ -76,7 +76,7 @@ export default function Nav() {
           </nav>
           <Dialog.Trigger asChild>
             <IconButton aria-label="메뉴 열기" className="md:hidden">
-              <Menu size={22} />
+              <Menu size={24} />
             </IconButton>
           </Dialog.Trigger>
         </div>
@@ -91,7 +91,7 @@ export default function Nav() {
           <div className="mb-3 flex justify-end">
             <Dialog.Close asChild>
               <IconButton aria-label="메뉴 닫기">
-                <X size={22} />
+                <X size={24} />
               </IconButton>
             </Dialog.Close>
           </div>
@@ -107,7 +107,7 @@ export default function Nav() {
                   aria-current={currentFor(link.href)}
                 >
                   {link.label}
-                  {link.external && <ArrowUpRight size={15} aria-hidden="true" />}
+                  {link.external && <ArrowUpRight size={16} aria-hidden="true" />}
                 </TopNavLink>
               </Dialog.Close>
             ))}

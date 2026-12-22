@@ -1,15 +1,10 @@
 /* Shared page and interaction primitives for home, projects, and writing. */
-.content-heading {
-  padding: 144px 24px 48px;
-}
-.content-list-container {
-  max-width: 1128px;
-  margin-inline: auto;
-  padding: 0 24px 96px;
-}
 .detail-page {
-  min-height: 100vh;
-  padding: 120px 24px 64px;
+  flex: 1;
+  padding: var(--ds-page-top) var(--ds-space-24) var(--ds-space-64);
+}
+.case-study-container {
+  max-width: var(--ds-width-case-study);
 }
 .experience-page-header {
   display: grid;
@@ -105,8 +100,8 @@
   }
 }
 .page-title {
-  max-width: 900px;
-  font-size: clamp(2rem, 4.5vw, 3rem);
+  max-width: var(--ds-width-case-study);
+  font-size: var(--ds-page-title-size);
   font-weight: var(--ds-weight-semibold);
   line-height: 1.35;
   letter-spacing: -0.035em;
@@ -566,19 +561,12 @@ a.ui-tag {
   }
 }
 @media (min-width: 640px) {
-  .content-heading {
-    padding: 160px 40px 56px;
-  }
-  .content-list-container {
-    max-width: 1080px;
-    padding-inline: 40px;
-  }
   .detail-page {
-    padding: 136px 40px 80px;
+    padding: var(--ds-page-top) var(--ds-space-40) var(--ds-space-80);
   }
   .content-row {
-    padding: 32px 20px;
-    margin-inline: -20px;
+    padding: var(--ds-space-32) var(--ds-space-20);
+    margin-inline: calc(-1 * var(--ds-space-20));
   }
   .content-row-title {
     font-size: var(--ds-font-24);

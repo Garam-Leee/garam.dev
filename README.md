@@ -61,4 +61,4 @@ npm test
 npm run build
 ```
 
-push나 pull request를 올리면 GitHub Actions에서도 같은 항목을 검사합니다. 사이트 주소를 바꾸려면 `NEXT_PUBLIC_SITE_URL`을 설정해 주세요. 모바일 성능을 측정한 방법은 [성능 기록](docs/performance.md)에 남겨 두었습니다.
+push나 pull request를 올리면 GitHub Actions에서도 같은 항목을 검사합니다. 사이트 주소를 바꾸려면 `NEXT_PUBLIC_SITE_URL`을 설정해 주세요. 화면을 수정할 때는 [디자인 시스템 사용 기준](docs/design-system.md)을 참고할 수 있습니다. 모바일 성능을 측정한 방법은 [성능 기록](docs/performance.md)에 남겨 두었습니다.

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import Image from "next/image";
 
@@ -88,12 +88,21 @@ const previewGroups: Record<string, readonly string[]> = {
 };
 
 const colors = [
-  ["Ink", "#131415", "var(--ds-static-black)"],
-  ["Body", "#4A4C50", "var(--ds-gray-650)"],
-  ["Muted", "#61646B", "var(--ds-gray-550)"],
-  ["Blue", "#005CCC", "var(--ds-blue-500)"],
-  ["Surface", "#F8F9FA", "var(--ds-gray-25)"],
-  ["Border", "#D5D8DD", "var(--ds-gray-150)"],
+  ["Ink", "--ds-static-black"],
+  ["Body", "--ds-gray-650"],
+  ["Muted", "--ds-gray-550"],
+  ["Blue", "--ds-blue-500"],
+  ["Surface", "--ds-gray-25"],
+  ["Border", "--ds-gray-150"],
+] as const;
+
+const layoutWidths = [
+  ["Portfolio", "--ds-width-portfolio"],
+  ["Case study", "--ds-width-case-study"],
+  ["Listing", "--ds-width-listing"],
+  ["Reading", "--ds-width-reading"],
+  ["Reading title", "--ds-width-reading-title"],
+  ["Inventory", "--ds-width-inventory"],
 ] as const;
 
 const cases: CaseBlock[] = [
@@ -188,6 +197,21 @@ function GallerySection({
 }
 
 export default function ComponentGallery() {
+  const [tokenValues, setTokenValues] = useState<Record<string, string>>({});
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      const styles = getComputedStyle(document.documentElement);
+      setTokenValues(
+        Object.fromEntries(
+          [...colors, ...layoutWidths].map(([, token]) => [
+            token,
+            styles.getPropertyValue(token).trim(),
+          ]),
+        ),
+      );
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
   const [activeCategory, setActiveCategory] = useState("foundation");
   const [activeItem, setActiveItem] = useState("Color");
   const items = menu.flatMap((category) =>
@@ -228,11 +252,14 @@ export default function ComponentGallery() {
               >
                 <Sample title="Color" note="Semantic palette">
                   <div className="gallery-swatches">
-                    {colors.map(([name, hex, value]) => (
+                    {colors.map(([name, token]) => (
                       <div className="gallery-swatch" key={name}>
-                        <span className="gallery-swatch-color" style={{ background: value }} />
+                        <span
+                          className="gallery-swatch-color"
+                          style={{ background: `var(${token})` }}
+                        />
                         <strong>{name}</strong>
-                        <code>{hex}</code>
+                        <code>{tokenValues[token] || token}</code>
                       </div>
                     ))}
                   </div>
@@ -267,6 +294,14 @@ export default function ComponentGallery() {
                       <Plus size={20} aria-hidden="true" />
                     </GlassIcon>
                   </div>
+                  <dl className="gallery-layout-tokens">
+                    {layoutWidths.map(([name, token]) => (
+                      <div key={token}>
+                        <dt>{name}</dt>
+                        <dd>{tokenValues[token] || token}</dd>
+                      </div>
+                    ))}
+                  </dl>
                 </Sample>
                 <Sample title="Divider" note="Inset · Full width">
                   <div className="gallery-divider-preview">

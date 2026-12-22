@@ -1,18 +1,18 @@
 .gallery-page {
-  min-height: 100vh;
+  flex: 1;
   background: var(--ds-background);
   color: var(--color-heading);
 }
 .gallery-shell {
-  max-width: 1280px;
+  max-width: var(--ds-width-inventory);
   margin-inline: auto;
-  padding: 112px var(--ds-space-32) var(--ds-space-80);
+  padding: var(--ds-page-top) var(--ds-space-32) var(--ds-space-80);
 }
 .gallery-hero {
   padding-bottom: var(--ds-space-24);
 }
 .gallery-hero h1 {
-  font-size: var(--ds-font-36);
+  font-size: var(--ds-page-title-size);
   font-weight: var(--ds-weight-semibold);
   line-height: var(--ds-line-reading-3);
   letter-spacing: -0.04em;
@@ -41,7 +41,7 @@
   justify-content: space-between;
   gap: var(--ds-space-8);
   width: 100%;
-  min-height: 38px;
+  min-height: var(--ds-target);
   border-radius: var(--ds-radius-6);
   padding-inline: var(--ds-space-12);
   color: var(--color-body);
@@ -110,6 +110,26 @@
   border-radius: var(--ds-radius-12);
   background: var(--ds-background);
   overflow: hidden;
+}
+.gallery-layout-tokens {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ds-space-12) var(--ds-space-24);
+  padding: var(--ds-space-20);
+  border-top: 1px solid var(--color-border);
+  font-size: var(--ds-font-13);
+}
+.gallery-layout-tokens > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--ds-space-8);
+}
+.gallery-layout-tokens dt {
+  color: var(--color-body);
+}
+.gallery-layout-tokens dd {
+  color: var(--color-heading);
+  font-weight: var(--ds-weight-semibold);
 }
 .gallery-sample-head {
   display: flex;
@@ -400,7 +420,7 @@
   background: color-mix(in srgb, var(--ds-background) 72%, transparent);
   -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
-  box-shadow: 0 6px 24px color-mix(in srgb, var(--ds-static-black) 5%, transparent);
+  box-shadow: var(--ds-shadow-floating);
 }
 .gallery-glass-nav .nav-link {
   border-radius: var(--ds-radius-circle);
@@ -465,14 +485,17 @@
   }
 }
 @media (max-width: 640px) {
+  .gallery-layout-tokens {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .gallery-shell {
-    padding: 96px var(--ds-space-16) var(--ds-space-64);
+    padding: var(--ds-page-top) var(--ds-space-16) var(--ds-space-64);
   }
   .gallery-hero {
     padding-bottom: var(--ds-space-16);
   }
   .gallery-hero h1 {
-    font-size: var(--ds-font-32);
+    font-size: var(--ds-page-title-size);
   }
   .gallery-section {
     padding-block: var(--ds-space-24);

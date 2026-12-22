@@ -21,7 +21,7 @@ export function ProjectCard({ project, index }: { project: ProjectSummary; index
         </p>
       </div>
       <span className="work-action" aria-hidden="true">
-        <ArrowUpRight size={21} />
+        <ArrowUpRight size={20} />
       </span>
     </ListItemLink>
   );

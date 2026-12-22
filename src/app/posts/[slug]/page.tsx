@@ -75,7 +75,7 @@ export default async function PostPage({ params }: Props) {
           <div className="post-more-heading">
             <h2>이어서 읽기</h2>
             <ButtonLink href="/posts" variant="text" size={44}>
-              모든 글 <ArrowUpRight size={17} aria-hidden="true" />
+              모든 글 <ArrowUpRight size={16} aria-hidden="true" />
             </ButtonLink>
           </div>
           <div className="post-more-grid">

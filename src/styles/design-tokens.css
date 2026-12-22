@@ -154,6 +154,16 @@
   --ds-layout-content-gap: var(--ds-space-24);
   --ds-layout-group-gap: var(--ds-space-32);
   --ds-layout-section-gap: var(--ds-space-64);
+  --ds-width-portfolio: 1000px;
+  --ds-width-case-study: 900px;
+  --ds-width-listing: 920px;
+  --ds-width-reading: 768px;
+  --ds-width-reading-title: 720px;
+  --ds-width-inventory: 1280px;
+  --ds-page-top: 112px;
+  --ds-page-title-size: clamp(var(--ds-font-32), 4.5vw, 3rem);
+  --ds-reading-title-size: clamp(var(--ds-font-32), 5vw, var(--ds-font-40));
+  --ds-shadow-floating: 0 6px 24px color-mix(in srgb, var(--ds-static-black) 5%, transparent);
   --ds-dropdown-height: var(--ds-control-height);
   --ds-background: var(--ds-static-white);
   --ds-elevation-0: var(--ds-background);
@@ -161,6 +171,12 @@
   --ds-elevation-2: var(--ds-gray-50);
   --ds-elevation-3: var(--ds-gray-75);
   --ds-elevation-4: var(--ds-gray-100);
+}
+
+@media (min-width: 640px) {
+  :root {
+    --ds-page-top: 136px;
+  }
 }
 
 @theme static inline {
